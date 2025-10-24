@@ -1,19 +1,35 @@
-# Crossmodal Misalignment
+# Cross-Modal Misalignment
+
+**Official Implementation of the NeurIPS 2025 Paper**  
+📄 *"On the Value of Cross-Modal Misalignment in Multimodal Representation Learning"* ([PDF](https://arxiv.org/pdf/2504.10143))
+🔗 **Project Page:** [https://yichaocai.com/misalignment.github.io/](https://yichaocai.com/misalignment.github.io/)  
 
 
 ---
 
-## 1. Installation
+## 🚀 Overview
+
+This repository contains the official implementation and experiment scripts for our NeurIPS 2025 paper,  
+**“On the Value of Cross-Modal Misalignment in Multimodal Representation Learning.”**
+
+The paper introduces a theoretical and empirical study on when *cross-modal misalignment*—arising from selection, perturbation bias—can both help and hinder representation learning, conditioned on the context.
+We provide a full simulation framework, controlled multimodal datasets, and zero-shot probing evaluation on OpenCLIP + LAION-400M.
+
+---
+
+## 📦 1. Installation
 
 ```bash
 # Install dependencies (preferably inside a conda/virtual environment)
 pip install -r requirements.txt
 
-# Verify CUDA support; this should not raise an error
+# Verify CUDA support
 python -c "import torch; assert torch.cuda.device_count() > 0, 'No CUDA support detected'"
 ```
 
-## 2 Numerical Experiments
+---
+
+## 🧪 2. Numerical Experiments
 
 ### 2.1 Training Representations with MMCL
 ```bash
@@ -46,8 +62,6 @@ python main_numeric.py \
 ```
 
 ### 2.2 Evaluating Downstream Performance
-
-Use the following script to evaluate downstream tasks. Results will be saved in each model directory as ```results_predict.csv``` and ```results_classify.csv```.
 ```bash
 BASE_DIR="models/{YOUR_ARTIFACTS_DIRS}"
 
@@ -61,13 +75,14 @@ done
 echo "All evaluations completed!"
 ```
 
-## 3 MPI3D-Complex Dataset
+---
+
+## 🧩 3. MPI3D-Complex Dataset
+
 ### 3.1 Preparing the Data 
-
-1. Download the image data from [Google Drive Link](https://drive.google.com/file/d/1Tp8eTdHxgUMtsZv5uAoYAbJR1BOa_OQm/view?usp=sharing)
-(Originally from [rr-learning/disentanglement_dataset](https://github.com/rr-learning/disentanglement_dataset))
-
-2. Prepare the data:
+1. Download [MPI3D-Complex Data](https://drive.google.com/file/d/1Tp8eTdHxgUMtsZv5uAoYAbJR1BOa_OQm/view?usp=sharing)  
+   (Originally from [rr-learning/disentanglement_dataset](https://github.com/rr-learning/disentanglement_dataset))
+2. Prepare:
 ```bash
 mkdir -p data/MPI_real_complex  # Create directory structure
 
@@ -78,7 +93,6 @@ python rendering_data/MPI3D/renfer_multimodal_mpi3d.py
 ```
 
 ### 3.2 Running Experiments
-
 ```bash
 # --model-id: output directory
 # --bias-type: "selection" (default) or "perturbation"
@@ -93,17 +107,12 @@ python main_mpi3dreal.py \
     --bias-id 2
 ```
 
-## 4 Causal3DIdent Dataset
-### 4.1 Preparing the Data 
-We build upon [Multimodal3DIdent](https://github.com/imantdaunhawer/Multimodal3DIdent), extending it to support selection/perturbation biases and causal dependencies.
+---
 
-1. Clone the repo and install dependencies following its instructions.
+## 🧭 4. Causal3DIdent Dataset
 
-2. Replace relevant files with those in rendering_data/Causal3DIdent/.
-
-3. Render the data as per their pipeline.
-
-4. Organize the outputs as:
+### 4.1 Preparing the Data
+Extended from [Multimodal3DIdent](https://github.com/imantdaunhawer/Multimodal3DIdent).
 
 ```bash
 data/Causal3DIDent/
@@ -122,7 +131,6 @@ data/Causal3DIDent/
 ```
 
 ### 4.2 Running Experiments
-
 ```bash
 # --model-id: output directory
 # --bias-type: "selections" (default) or "perturbations"
@@ -137,17 +145,15 @@ python main_causal3dident.py \
     --bias-id 1
 ```
 
-## 5 Zero-Shot Evaluation on OpenCLIP Trained with LAION-400M
+---
 
-### 5.1 Caption Download & Data Preparation
+## 🔍 5. Zero-Shot Evaluation on OpenCLIP (LAION-400M)
 
-We collect **146 concepts** across **15 distinct concept groups**, crawling up to **200 images per concept** and manually removing clearly irrelevant samples.  
-You can download the curated image dataset from [flickr_images (Google Drive)](https://drive.google.com/file/d/1qZedmuAt9GfRsmkVNzyEqrqomQWV9GGE/view?usp=sharing).
+We collect **146 concepts** in **15 groups**, with up to **200 curated images per concept**.
+
+📦 Download: [flickr_images (Google Drive)](https://drive.google.com/file/d/1qZedmuAt9GfRsmkVNzyEqrqomQWV9GGE/view?usp=sharing)
 
 ### Instructions
-
-Download and extract the image dataset into the `clip_probing` directory. Then, run the following commands in sequence:
-
 ```bash
 # Step 1: Download LAION-400M captions
 python clip_probing/downloading_laion400_captions.py
@@ -161,10 +167,28 @@ python plot_concept_frequency.py
 python plot_zeroshot.py
 ```
 
+---
 
-## Acknowledgements
+## 🧾 Citation
 
-The code is based on:
-- https://github.com/ysharma1126/ssl_identifiability
-- https://github.com/brendel-group/cl-ica
-- https://github.com/imantdaunhawer/multimodal-contrastive-learning
+If you find this work useful, please cite our paper:
+
+```bibtex
+@inproceedings{cai2025misalignment,
+  title     = {On the Value of Cross-Modal Misalignment in Multimodal Representation Learning},
+  author    = {Cai, Yichao and Liu, Yuhang and Gao, Erdun and Jiang, Tianjiao and Zhang, Zhen and van den Hengel, Anton and Shi, Javen Qinfeng},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025}
+}
+```
+
+---
+
+## 🫶 Acknowledgements
+
+This repository builds on the following works:
+- [SSL Identifiability (Sharma et al.)](https://github.com/ysharma1126/ssl_identifiability)
+- [Contrastive Independent Component Analysis (Brendel et al.)](https://github.com/brendel-group/cl-ica)
+- [Multimodal3DIdent (Daunhawer et al.)](https://github.com/imantdaunhawer/multimodal-contrastive-learning)
+
+---
